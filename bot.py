@@ -35,6 +35,7 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 # HELPERS
 # =========================
 
+
 async def screenshot_map(url: str) -> bytes:
     async with async_playwright() as p:
         browser = await p.chromium.launch()
@@ -42,15 +43,11 @@ async def screenshot_map(url: str) -> bytes:
 
         await page.goto(url, wait_until="networkidle", timeout=60000)
 
-        try:
-            await page.wait_for_selector("canvas", timeout=30000)
-            canvas = page.locator("canvas").first
-            img_bytes = await canvas.screenshot(type="png")
-        except Exception:
-            img_bytes = await page.screenshot(type="png", full_page=False)
+        img_bytes = await page.screenshot(type="png", full_page=False)
 
         await browser.close()
         return img_bytes
+ 
 
 
 def build_header_embed():
