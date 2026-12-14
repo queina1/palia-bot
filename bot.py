@@ -42,6 +42,7 @@ async def screenshot_map(url: str) -> bytes:
         page = await browser.new_page(viewport={"width": 1200, "height": 750})
 
         await page.goto(url, wait_until="networkidle", timeout=60000)
+        await page.wait_for_timeout(3000)
 
         img_bytes = await page.screenshot(type="png", full_page=False)
 
